@@ -47,3 +47,10 @@ El usuario ingresa por teclado los datos correspondientes a **5 libros**. Para c
 - **Archivo en Disco:** Genera o actualiza un archivo `.txt` con el respaldo completo de los 5 registros ingresados, junto con un mensaje de confirmación en consola.
 
 ---
+
+## Capturas de Pantalla
+
+| Escenario 1 | Escenario 2 |
+| :---: | :---: |
+| <img src="Capturas/Captura1.png" alt="Ingreso de datos y validación en consola" width="380"> | <img src="Capturas/Captura2.png" alt="Contenido del archivo libros.txt" width="260"> |
+| *Registro de libros y validación de año* | *Contenido guardado en libros.txt* |
