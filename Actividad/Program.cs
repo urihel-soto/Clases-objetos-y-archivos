@@ -1,80 +1,78 @@
 using System;
 using System.IO;
-
-class Libros
-{
-    public string Codigo { get; set; }
-    public string Titulo { get; set; }
-    public string Autor { get; set; }
-    public int Anio { get; set; }
-    public string Editorial { get; set; }
-    public int NumeroPaginas { get; set; }
-}
+using System.Text;
 
 class Program
 {
-    static void Main(string[] args)
+    const int CANTIDAD = 5;
+
+    static void Main()
     {
-        Libros[] biblioteca = new Libros[5];
+        Console.OutputEncoding = Encoding.UTF8;
+        Libros[] libros = new Libros[CANTIDAD];
 
-        // Captura de datos
-        for (int i = 0; i < biblioteca.Length; i++)
+        // 1. Leer los datos por teclado
+        for (int i = 0; i < CANTIDAD; i++)
         {
-            Console.WriteLine("\n===== LIBRO " + (i + 1) + " =====");
-
-            biblioteca[i] = new Libros();
+            Console.WriteLine("\n--- Ingrese los datos del Libro " + (i + 1) + " ---");
 
             Console.Write("Código: ");
-            biblioteca[i].Codigo = Console.ReadLine();
+            string codigo = Console.ReadLine();
 
             Console.Write("Título: ");
-            biblioteca[i].Titulo = Console.ReadLine();
+            string titulo = Console.ReadLine();
 
             Console.Write("Autor: ");
-            biblioteca[i].Autor = Console.ReadLine();
+            string autor = Console.ReadLine();
 
-            Console.Write("Año de publicación: ");
-            biblioteca[i].Anio = int.Parse(Console.ReadLine());
+            int anio = LeerEntero("Año: ");
 
             Console.Write("Editorial: ");
-            biblioteca[i].Editorial = Console.ReadLine();
+            string editorial = Console.ReadLine();
 
-            Console.Write("Número de páginas: ");
-            biblioteca[i].NumeroPaginas = int.Parse(Console.ReadLine());
+            int paginas = LeerEntero("Número de páginas: ");
+
+            libros[i] = new Libros(codigo, titulo, autor, anio, editorial, paginas);
         }
 
-        // Mostrar información en consola
-        Console.WriteLine("\n===== BIBLIOTECA REGISTRADA =====");
-
-        for (int i = 0; i < biblioteca.Length; i++)
+        // 2. Mostrar los datos en pantalla
+        Console.WriteLine("\n===== LISTADO DE LIBROS =====\n");
+        for (int i = 0; i < CANTIDAD; i++)
         {
-            Console.WriteLine("\n--- LIBRO " + (i + 1) + " ---");
-            Console.WriteLine("Código: " + biblioteca[i].Codigo);
-            Console.WriteLine("Título: " + biblioteca[i].Titulo);
-            Console.WriteLine("Autor: " + biblioteca[i].Autor);
-            Console.WriteLine("Año: " + biblioteca[i].Anio);
-            Console.WriteLine("Editorial: " + biblioteca[i].Editorial);
-            Console.WriteLine("Páginas: " + biblioteca[i].NumeroPaginas);
+            Console.WriteLine(libros[i].Mostrar(i + 1));
         }
 
-        // Guardar información en archivo de texto
-        using (StreamWriter archivo = new StreamWriter("libros.txt"))
+        // 3. Guardar los datos en un archivo de texto
+        try
         {
-            for (int i = 0; i < biblioteca.Length; i++)
+            using (StreamWriter sw = new StreamWriter("libros.txt", false, Encoding.UTF8))
             {
-                archivo.WriteLine("LIBRO " + (i + 1));
-                archivo.WriteLine("Código: " + biblioteca[i].Codigo);
-                archivo.WriteLine("Título: " + biblioteca[i].Titulo);
-                archivo.WriteLine("Autor: " + biblioteca[i].Autor);
-                archivo.WriteLine("Año: " + biblioteca[i].Anio);
-                archivo.WriteLine("Editorial: " + biblioteca[i].Editorial);
-                archivo.WriteLine("Páginas: " + biblioteca[i].NumeroPaginas);
-                archivo.WriteLine("---------------------------");
+                for (int i = 0; i < CANTIDAD; i++)
+                {
+                    sw.WriteLine(libros[i].Mostrar(i + 1));
+                }
             }
+            Console.WriteLine("Los datos se guardaron en el archivo libros.txt");
+        }
+        catch (IOException e)
+        {
+            Console.WriteLine("Error al escribir el archivo: " + e.Message);
         }
 
-        Console.WriteLine("\nLos datos se guardaron correctamente en libros.txt");
+        Console.WriteLine("\nPresione Enter para salir...");
+        Console.ReadLine();
+    }
 
-        Console.ReadKey();
+    // Lee un entero validando que el usuario escriba un número
+    static int LeerEntero(string mensaje)
+    {
+        int valor;
+        while (true)
+        {
+            Console.Write(mensaje);
+            if (int.TryParse(Console.ReadLine(), out valor))
+                return valor;
+            Console.WriteLine("Valor inválido. Escriba un número entero.");
+        }
     }
 }
