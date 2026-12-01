@@ -47,9 +47,3 @@ El usuario ingresa por teclado los datos correspondientes a **5 libros**. Para c
 - **Archivo en Disco:** Genera o actualiza un archivo `.txt` con el respaldo completo de los 5 registros ingresados, junto con un mensaje de confirmación en consola.
 
 ---
-
-## 7. Capturas de Pantalla
-| Escenario 1 | Escenario 2 | Escenario 3 |
-| :---: | :---: | :---: |
-| ![Área Triángulo](Capturas/captura-1.png) | ![Áreas Cuadrado](Capturas/captura-2.png) | ![Validación Edad](Capturas/captura-3.png) |
-| *Cálculo de área del triángulo* | *Cálculo de área del cuadrado* | *Validación de mayor y menor de edad* |
